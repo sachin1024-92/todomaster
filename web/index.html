@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TodoMaster</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TodoMaster</h1>
+      <p class="sub">Tasks stay in this browser only. Nothing is sent anywhere.</p>
+    </header>
+
+    <form id="add-form" autocomplete="off">
+      <label for="quick-add" class="visually-hidden">New task</label>
+      <input id="quick-add" type="text" placeholder="Write report !high #phd @fri *weekly" required>
+      <button type="submit">Add</button>
+    </form>
+    <p class="hint">
+      <code>!high</code> <code>!med</code> <code>!low</code> priority ·
+      <code>#tag</code> ·
+      <code>@today</code> <code>@tomorrow</code> <code>@fri</code> <code>@2027-01-05</code> due ·
+      <code>*daily</code> <code>*weekly</code> <code>*monthly</code> repeat
+    </p>
+
+    <section class="controls" aria-label="Filters">
+      <input id="search" type="search" placeholder="Search" aria-label="Search tasks">
+      <select id="status" aria-label="Show">
+        <option value="open">Open</option>
+        <option value="done">Done</option>
+        <option value="all">All</option>
+      </select>
+      <select id="tag" aria-label="Tag">
+        <option value="">All tags</option>
+      </select>
+    </section>
+
+    <ul id="list" aria-live="polite"></ul>
+    <p id="empty" class="empty" hidden>No tasks here.</p>
+
+    <section class="focus" aria-label="Focus timer">
+      <h2>Focus timer</h2>
+      <p id="timer" class="timer">25:00</p>
+      <p id="phase" class="phase">Focus</p>
+      <div class="buttons">
+        <button id="timer-start" type="button">Start</button>
+        <button id="timer-reset" type="button">Reset</button>
+      </div>
+      <p class="hint">25 minutes of focus, then a 5 minute break.</p>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
