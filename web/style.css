@@ -1,0 +1,38 @@
+:root {
+  --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+  --accent: #2f6fdb; --high: #c4372b; --med: #b7791f; --low: #4a7c59; --late: #c4372b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618; --card: #202023; --text: #ececee; --muted: #9a9aa2; --line: #333338;
+    --accent: #6d9cf0; --high: #ef7a6f; --med: #e0b05a; --low: #7fb88f; --late: #ef7a6f;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { margin: 0; font-size: 1.6rem; }
+h2 { font-size: 1.1rem; margin: 0 0 8px; }
+.sub, .hint, .phase { color: var(--muted); font-size: 0.85rem; margin: 4px 0 12px; }
+code { font-size: 0.8rem; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+form, .controls, .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+input, select, button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+#quick-add, #search { flex: 1 1 200px; min-width: 0; }
+button { cursor: pointer; }
+form button, #timer-start { background: var(--accent); border-color: var(--accent); color: #fff; }
+ul { list-style: none; padding: 0; margin: 16px 0; }
+li { display: flex; align-items: flex-start; gap: 10px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--med); border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+li.p-high { border-left-color: var(--high); }
+li.p-low { border-left-color: var(--low); }
+li.done .title { text-decoration: line-through; color: var(--muted); }
+li input[type="checkbox"] { margin-top: 4px; width: 18px; height: 18px; }
+.body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: 0.8rem; display: flex; gap: 8px; flex-wrap: wrap; }
+.meta .late { color: var(--late); font-weight: 600; }
+.tag { color: var(--accent); background: none; border: none; padding: 0; font-size: 0.8rem; }
+.del { border: none; background: none; color: var(--muted); padding: 0 4px; font-size: 1.2rem; line-height: 1; }
+.empty { color: var(--muted); text-align: center; }
+.focus { margin-top: 32px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+.focus .buttons { justify-content: center; }
+.timer { font-size: 3rem; font-variant-numeric: tabular-nums; margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
